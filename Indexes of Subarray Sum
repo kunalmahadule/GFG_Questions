@@ -1,0 +1,44 @@
+#User function Template for python3
+class Solution:
+    # def subarraySum(self, arr, target):
+    #     # code here
+    #     for i in range(len(arr)):
+        
+    #         current_sum = 0
+        
+    #         for j in range(i, len(arr)):
+        
+    #             current_sum += arr[j]
+        
+    #             if current_sum == target:
+    #                 return [i + 1, j + 1]
+        
+    #     return [-1]
+    
+    
+    # optimize solution
+    
+    def subarraySum(self, arr, target):
+
+        left = 0
+        current_sum = 0
+    
+        for right in range(len(arr)):
+    
+            current_sum += arr[right]
+    
+            # Shrink window if sum becomes greater
+            while current_sum > target and left <= right:
+    
+                current_sum -= arr[left]
+                left += 1
+    
+            # Found target
+            if current_sum == target:
+    
+                return [left + 1, right + 1]
+    
+        return [-1]
+
+
+
